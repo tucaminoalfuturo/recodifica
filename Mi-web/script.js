@@ -101,7 +101,8 @@
       previous.disabled = track.scrollLeft < 5;
       next.disabled =
         track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
-      position.textContent = index + 1 + " de " + cards.length;
+      var current = next.disabled && !previous.disabled ? cards.length : index + 1;
+      position.textContent = current + " de " + cards.length;
     }
     function move(direction) {
       var index = Math.max(

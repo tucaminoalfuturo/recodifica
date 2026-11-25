@@ -46,18 +46,43 @@ def ready(page, url):
     require(response.status == 200, 'Landing must load successfully')
     page.evaluate('document.fonts.ready')
 
+NEW_TESTIMONIALS = [
+    ('1ero.jpg', 'Transformación familiar', 'La familia se está viendo muy beneficiada con este curso'),
+    ('2do.jpg', 'Transformación interior', 'Antes, ante una situación explotaba y ahora bailo, canto, me río o hago pesas'),
+    ('3165165.jpg', 'Amor y compasión', 'Puedo seguir creciendo sin castigarme por todo aquello que todavía estoy aprendiendo'),
+    ('4916065304568335648_121.jpg', 'Acompañamiento y sostén', 'Este entrenamiento me ha dado mucho alivio, siendo un bálsamo'),
+    ('4916065304568335650_120.jpg', 'Experiencia del entrenamiento', 'Lo recomiendo absolutamente. Acá estamos avanzando'),
+    ('4916065304568335652_119.jpg', 'Liberación emocional', 'Fue muy reparador, siento que pude romper un patrón'),
+    ('4916065304568335655_120.jpg', 'Nueva mirada', 'Me llevo de este entrenamiento una mirada necesaria de mi niñez y del presente'),
+    ('4916065304568335653_120.jpg', 'Herramientas en la vida cotidiana', 'En un momento de tensión me puse a hacer sentadillas'),
+]
+TESTIMONIAL_FILES = [entry[0] for entry in NEW_TESTIMONIALS] + [
+    f"testimonio-{number}.jpg" for number in range(1, 6)
+]
+
 def check_content(page):
     require(page.locator('h1').count() == 1, 'Exactly one h1')
     require(page.locator('h1').inner_text() == H1, 'Approved hero copy')
     require(page.locator('.resources article').count() == 5, 'Five common resources')
     require(page.locator('.stage-card').count() == 3, 'Three visible stages')
-    require(page.locator('.testimonial-card').count() == 5, 'Five authentic excerpts')
-    require(page.locator('.capture-button').count() == 5, 'Five supplied captures')
-    for index, image in enumerate(page.locator('.capture-button img').all(), 1):
-        require(image.get_attribute('src') == f'assets/testimonios/testimonio-{index}.jpg', 'Correct real screenshot route')
+    cards = page.locator('.testimonial-card')
+    require(cards.count() == len(TESTIMONIAL_FILES), 'Thirteen authentic excerpts')
+    for index, filename in enumerate(TESTIMONIAL_FILES):
+        card = cards.nth(index)
+        image = card.locator('.capture-button img')
+        expected = f'assets/testimonios/{filename}'
+        require(image.get_attribute('src') == expected, 'Correct real screenshot route')
+        require(card.locator('.capture-fallback img').get_attribute('src') == expected, 'Fallback uses the same full capture')
         image.scroll_into_view_if_needed()
         image.evaluate('(e) => e.decode()')
-        require(image.evaluate('(e) => e.naturalWidth === Number(e.getAttribute("width")) && e.naturalHeight === Number(e.getAttribute("height"))'), 'Actual screenshot dimensions match metadata')
+        if index < len(NEW_TESTIMONIALS):
+            _, category, quote = NEW_TESTIMONIALS[index]
+            require(card.locator('.eyebrow').inner_text() == category.upper(), 'Approved category matches capture')
+            require(' '.join(card.locator('blockquote').inner_text().split()) == f'«{quote}»', 'Approved quote matches capture')
+            require(image.evaluate('(e) => e.currentSrc.endsWith("-mini.webp") && e.naturalWidth === 480'), 'Lightweight WebP thumbnail loads')
+        else:
+            require(image.evaluate('(e) => e.naturalWidth === Number(e.getAttribute("width")) && e.naturalHeight === Number(e.getAttribute("height"))'), 'Original dimensions match metadata')
+    require(cards.nth(1).locator('.testimonial-context').inner_text() == 'Experiencia de acompañamiento.', 'Accompaniment is attributed separately')
     require(page.locator('.concept-illustration').count() == 1, 'Original objection illustration preserved; foundation illustration removed')
     for image in page.locator('.concept-illustration img').all():
         image.scroll_into_view_if_needed()
@@ -73,9 +98,10 @@ def check_content(page):
     require('USD' not in page.locator('body').text_content(), 'No price in the entire landing, including closed FAQ')
     require(page.locator('#conversemos').evaluate('(e) => e.previousElementSibling.classList.contains("plans-grid")'), 'Conversation immediately follows both modalities')
     require(page.locator('.conversation .button').count() == 1, 'Single central conversion CTA')
-    require(' '.join(page.locator('.edition').inner_text().split()) == '3ª EDICIÓN · COMENZAMOS EL 25 DE NOVIEMBRE', 'Approved third edition launch date')
-    require(page.locator('#edition-date').get_attribute('datetime') == '2026-11-25' and page.evaluate('window.RECODIFICA_CONFIG.editionDate === "2026-11-25"'), 'November 25, 2026 in markup and content configuration')
-    require('25 de noviembre de 2026' in ' '.join(page.locator('.accordion details').first.text_content().split()), 'FAQ confirms launch date and year')
+    require(' '.join(page.locator('.edition').inner_text().split()) == '3ª EDICIÓN · COMENZAMOS EL 16 DE DICIEMBRE', 'Approved third edition launch date')
+    require(page.locator('#edition-date').get_attribute('datetime') == '2026-12-16' and page.evaluate('window.RECODIFICA_CONFIG.editionDate === "2026-12-16"'), 'December 16, 2026 in markup and content configuration')
+    require('16 de diciembre de 2026' in ' '.join(page.locator('.accordion details').first.text_content().split()), 'FAQ confirms launch date and year')
+    require(page.locator('.hero-photo img').is_visible() and page.locator('.photo-caption').count() == 0, 'Hero photo is visible without the promotional overlay')
     require(page.locator('.foundation p').count() == 1 and page.locator('.foundation h2').count() == 1 and page.locator('.foundation img').count() == 0, 'Foundation contains only eyebrow and title')
     require(page.locator('.foundation').evaluate('(e) => e.nextElementSibling.querySelectorAll(".stage-card").length === 3'), 'Foundation connects directly to three stages')
     require('Identidad Creadora' in page.locator('.stages').inner_text(), 'Distinctive method content preserved')
@@ -139,6 +165,7 @@ def check_interactions(page):
     track.scroll_into_view_if_needed()
     track.evaluate('(e) => e.scrollTo({left:0,behavior:"instant"})')
     page.wait_for_function('document.getElementById("testimonials-track").scrollLeft < 5')
+    page.wait_for_function('document.getElementById("testimonials-position").textContent === "1 de 13"')
     track.focus()
     before = track.evaluate('(e) => e.scrollLeft')
     page.keyboard.press('ArrowRight')
@@ -150,6 +177,9 @@ def check_interactions(page):
     page.wait_for_function('document.getElementById("testimonials-track").scrollLeft > 50')
     page.evaluate('document.getElementById("testimonials-track").scrollTo({left:100000,behavior:"instant"})')
     page.wait_for_function('document.getElementById("testimonials-next").disabled')
+    require(page.locator('#testimonials-position').inner_text() == '13 de 13', 'Counter reaches the last card')
+    page.locator('#testimonials-prev').click()
+    page.wait_for_function('!document.getElementById("testimonials-next").disabled')
 
 
 def check_layout(page, width):
@@ -171,14 +201,14 @@ def check_layout(page, width):
 
 
 def check_dialog(page):
-    for index in range(5):
+    for index, filename in enumerate(TESTIMONIAL_FILES):
         button = page.locator('.capture-button').nth(index)
         button.click()
         dialog = page.locator('#testimonial-dialog')
         require(dialog.evaluate('(e) => e.open'), 'Original image dialog opens')
         full = page.locator('#testimonial-full-image')
         full.evaluate('(e) => e.decode()')
-        require(full.get_attribute('src') == f'assets/testimonios/testimonio-{index+1}.jpg', 'Correct full original')
+        require(full.get_attribute('src') == f'assets/testimonios/{filename}', 'Correct full capture')
         require(page.locator('#testimonial-close').evaluate('(e) => e === document.activeElement'), 'Dialog receives focus')
         page.keyboard.press('Tab')
         require(page.evaluate('document.getElementById("testimonial-dialog").contains(document.activeElement)'), 'Modal traps focus')
@@ -191,9 +221,9 @@ def check_dialog(page):
         require(page.locator('#testimonial-zoom').get_attribute('aria-pressed') == 'true', 'Readable zoom state')
         require(page.locator('#testimonial-image-frame').bounding_box()['width'] > original_width * 1.5, 'Zoom enlarges original text')
         require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Zoom confined to modal')
-        if index == 1:
+        if index == 9:
             require(page.locator('#testimonial-image-frame .capture-redaction').count() == 1, 'Author mask appears in full image')
-        if index in [2,3]:
+        if index in (10, 11):
             frame=page.locator('#testimonial-image-frame')
             require(frame.evaluate('(e) => Number(getComputedStyle(e).getPropertyValue("--capture-height"))') < full.evaluate('(e) => e.naturalHeight'), 'Identifying reaction strip excluded')
         page.keyboard.press('Escape')
@@ -278,7 +308,7 @@ def main():
                 page.screenshot(path=str(args.screenshots/f'landing-{width}.png'),full_page=True)
                 for selector,label in [('.hero','hero'),('.mentor-grid','mentor'),('.plans','modalidades'),('.stages','etapas'),('.objection','objecion'),('.foundation','fundamento'),('.testimonials','testimonios')]:
                     page.locator(selector).screenshot(path=str(args.screenshots/f'{label}-{width}.png'))
-            results.append(f'PASS {width}px: content, real captures/illustrations, layout, keyboard, carousel, all five modals/zoom and one-shot motion')
+            results.append(f'PASS {width}px: content, real captures/illustrations, layout, keyboard, carousel, all 13 modals/zoom and one-shot motion')
             page.close()
         reduced=browser.new_page(reduced_motion='reduce')
         record_motion(reduced)

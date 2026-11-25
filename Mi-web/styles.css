@@ -318,18 +318,6 @@ img {
   object-fit: cover;
   border-radius: 100px 16px 16px 16px;
 }
-.photo-caption {
-  position: absolute;
-  bottom: 24px;
-  left: 20px;
-  right: 20px;
-  text-align: center;
-  padding: 10px;
-  border-radius: 6px;
-  background: rgba(242, 238, 232, 0.94);
-  color: var(--ink);
-  font-size: 0.75rem;
-}
 .video-section {
   background: #fffdf9;
   border-block: 1px solid var(--cream-dark);
@@ -999,13 +987,6 @@ body.modal-open {
     aspect-ratio: 16/10;
     object-position: center 36%;
     border-radius: 40px 12px 12px 12px;
-  }
-  .photo-caption {
-    bottom: 12px;
-    font-size: 0.67rem;
-    left: 12px;
-    right: 12px;
-    padding: 6px;
   }
   .section-heading {
     margin-bottom: 28px;

@@ -3,7 +3,7 @@
  * identifying reaction badges; redactions conceal the author area, never messages.
  */
 window.RECODIFICA_CONFIG = {
-  editionDate: "2026-11-25",
+  editionDate: "2026-12-16",
   wistiaMediaId: "ruy9yzgati",
   paypal: {
     basic: "https://www.paypal.com/ncp/payment/J62F4J94WSUUS",
@@ -15,6 +15,70 @@ window.RECODIFICA_CONFIG = {
       "Hola Seba, sentí que este entrenamiento resonó conmigo y quiero más información",
   },
   testimonials: [
+    {
+      label: "Transformación familiar",
+      src: "assets/testimonios/1ero.jpg",
+      publicationApproved: true,
+      width: 822,
+      height: 640,
+      alt: "Captura anonimizada del mensaje: «La familia se está viendo muy beneficiada con este curso».",
+    },
+    {
+      label: "Transformación interior",
+      src: "assets/testimonios/2do.jpg",
+      publicationApproved: true,
+      width: 815,
+      height: 1412,
+      alt: "Captura anonimizada del mensaje: «Antes, ante una situación explotaba y ahora bailo, canto, me río o hago pesas».",
+    },
+    {
+      label: "Amor y compasión",
+      src: "assets/testimonios/3165165.jpg",
+      publicationApproved: true,
+      width: 872,
+      height: 1333,
+      alt: "Captura anonimizada del mensaje: «Puedo seguir creciendo sin castigarme por todo aquello que todavía estoy aprendiendo».",
+    },
+    {
+      label: "Acompañamiento y sostén",
+      src: "assets/testimonios/4916065304568335648_121.jpg",
+      publicationApproved: true,
+      width: 825,
+      height: 1280,
+      alt: "Captura anonimizada del mensaje: «Este entrenamiento me ha dado mucho alivio, siendo un bálsamo».",
+    },
+    {
+      label: "Experiencia del entrenamiento",
+      src: "assets/testimonios/4916065304568335650_120.jpg",
+      publicationApproved: true,
+      width: 800,
+      height: 307,
+      alt: "Captura anonimizada del mensaje: «Lo recomiendo absolutamente. Acá estamos avanzando».",
+    },
+    {
+      label: "Liberación emocional",
+      src: "assets/testimonios/4916065304568335652_119.jpg",
+      publicationApproved: true,
+      width: 831,
+      height: 1239,
+      alt: "Captura anonimizada del mensaje: «Fue muy reparador, siento que pude romper un patrón».",
+    },
+    {
+      label: "Nueva mirada",
+      src: "assets/testimonios/4916065304568335655_120.jpg",
+      publicationApproved: true,
+      width: 800,
+      height: 394,
+      alt: "Captura anonimizada del mensaje: «Me llevo de este entrenamiento una mirada necesaria de mi niñez y del presente».",
+    },
+    {
+      label: "Herramientas en la vida cotidiana",
+      src: "assets/testimonios/4916065304568335653_120.jpg",
+      publicationApproved: true,
+      width: 790,
+      height: 295,
+      alt: "Captura anonimizada del mensaje: «En un momento de tensión me puse a hacer sentadillas».",
+    },
     {
       label: "Transformación profunda",
       src: "assets/testimonios/testimonio-1.jpg",
