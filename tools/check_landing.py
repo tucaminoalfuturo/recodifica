@@ -113,10 +113,10 @@ def check_content(page):
         link = urlsplit(href)
         require(link.netloc == 'wa.me' and link.path == '/59897988262', 'Existing WhatsApp number')
         require(parse_qs(link.query)['text'][0] == MESSAGE, 'WhatsApp prefilled conversation message')
-    require(page.locator('wistia-player').get_attribute('media-id') == 'ruy9yzgati', 'Real Wistia media ID')
+    require(page.locator('wistia-player').get_attribute('media-id') == '7t2ud85pq4', 'Real Wistia media ID')
     require(page.locator('wistia-player').get_attribute('auto-play') == 'false', 'No video autoplay')
     require(page.locator('script[src*="player.js"]').count() <= 1, 'No duplicate Wistia SDK')
-    require(page.locator('script[src*="embed/ruy9yzgati.js"]').count() <= 1, 'No duplicate media embed')
+    require(page.locator('script[src*="embed/7t2ud85pq4.js"]').count() <= 1, 'No duplicate media embed')
     for href in page.locator('a[href^="#"]').evaluate_all('(els) => els.map(e => e.getAttribute("href"))'):
         require(page.locator(href).count() == 1, 'Internal anchor target exists: ' + href)
 
@@ -145,7 +145,7 @@ def check_interactions(page):
     require(abs(frame['width'] / frame['height'] - 16 / 9) < .01, 'Reserved 16:9 video frame')
     page.locator('#video-error').wait_for(state='visible')
     require(page.locator('script[src="https://fast.wistia.com/player.js"]').count() == 1, 'Official Wistia SDK loaded once')
-    require(page.locator('script[src="https://fast.wistia.com/embed/ruy9yzgati.js"]').count() == 1, 'Supplied media script loaded once')
+    require(page.locator('script[src="https://fast.wistia.com/embed/7t2ud85pq4.js"]').count() == 1, 'Supplied media script loaded once')
     vip = page.locator('.vip-details')
     require(not vip.evaluate('(e) => e.open'), 'VIP detail closed by default')
     vip.locator('summary').focus()
