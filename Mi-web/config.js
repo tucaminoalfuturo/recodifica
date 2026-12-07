@@ -4,7 +4,7 @@
  */
 window.RECODIFICA_CONFIG = {
   editionDate: "2026-12-16",
-  wistiaMediaId: "ruy9yzgati",
+  wistiaMediaId: "7t2ud85pq4",
   paypal: {
     basic: "https://www.paypal.com/ncp/payment/J62F4J94WSUUS",
     vip: "https://www.paypal.com/ncp/payment/KCD2MNCN69K6C",
