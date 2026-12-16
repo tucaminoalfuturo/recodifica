@@ -3,7 +3,7 @@
  * identifying reaction badges; redactions conceal the author area, never messages.
  */
 window.RECODIFICA_CONFIG = {
-  editionDate: "2026-12-16",
+  editionDate: "2027-01-09",
   paypal: {
     basic: "https://www.paypal.com/ncp/payment/J62F4J94WSUUS",
     vip: "https://www.paypal.com/ncp/payment/KCD2MNCN69K6C",
