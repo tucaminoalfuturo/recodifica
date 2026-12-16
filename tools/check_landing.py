@@ -62,7 +62,7 @@ TESTIMONIAL_FILES = [entry[0] for entry in NEW_TESTIMONIALS] + [
 
 def check_social_preview(page, url):
     canonical = 'https://recodifica-tu-reactividad.vercel.app/'
-    path = 'assets/img/og-recodifica-madre-hijo.jpg'
+    path = 'assets/img/og-recodifica-enero-2027-v2.jpg'
     expected = {
         'og:url': canonical, 'og:type': 'website',
         'og:image': canonical + path, 'og:image:type': 'image/jpeg',
