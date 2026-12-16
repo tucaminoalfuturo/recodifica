@@ -314,46 +314,44 @@ img {
 }
 .hero-photo img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
   border-radius: 100px 16px 16px 16px;
 }
-.video-section {
-  background: #fffdf9;
-  border-block: 1px solid var(--cream-dark);
+.section.video-section {
+  background: var(--cream);
+  padding-block: clamp(36px, 5vw, 64px);
+  text-align: center;
 }
-.video-container {
-  max-width: 890px;
+.container.video-container {
+  width: min(890px, 100% - 36px);
+}
+.video-container h3 {
+  max-width: 680px;
+  margin: 28px auto 20px;
+  font-size: clamp(1.0625rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.video-frame + h3 {
+  margin-top: clamp(36px, 5vw, 48px);
 }
 .video-frame {
   aspect-ratio: 16 / 9;
   background: var(--cream-dark);
-  border-radius: 12px;
-  box-shadow: 0 5px 22px #2932260a;
 }
 wistia-player {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
 }
 wistia-player:not(:defined) {
-  background: center / cover no-repeat
-    url("https://fast.wistia.com/embed/medias/ruy9yzgati/swatch");
+  background: center / cover no-repeat var(--swatch);
 }
-.section-heading > p.video-callout {
-  color: var(--olive-dark);
-  font-family: var(--font);
-  font-weight: 600;
-  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem);
-  letter-spacing: 0.035em;
-  text-align: center;
-  margin-top: 24px;
+wistia-player[media-id="y646tft8ki"] {
+  --swatch: url("https://fast.wistia.com/embed/medias/y646tft8ki/swatch");
 }
-.video-error {
-  font-size: 0.9rem;
-  margin-top: 16px;
-  text-align: center;
+wistia-player[media-id="ruy9yzgati"] {
+  --swatch: url("https://fast.wistia.com/embed/medias/ruy9yzgati/swatch");
 }
 .editorial-grid {
   display: grid;
@@ -892,9 +890,6 @@ body.modal-open {
   .hero h1 {
     font-size: 2.05rem;
   }
-  .hero-photo img {
-    min-height: 500px;
-  }
   .editorial-grid,
   .practice-bridge,
   .mentor-grid {
@@ -984,8 +979,6 @@ body.modal-open {
     margin-top: 12px;
   }
   .hero-photo img {
-    aspect-ratio: 16/10;
-    object-position: center 36%;
     border-radius: 40px 12px 12px 12px;
   }
   .section-heading {
