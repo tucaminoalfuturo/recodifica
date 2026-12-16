@@ -30,14 +30,14 @@
     <link
       rel="preload"
       as="image"
-      href="assets/img/hero-image.webp"
+      href="assets/img/hero-madre-hijo.webp"
       fetchpriority="high"
     />
     <link rel="icon" href="assets/img/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/img/favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=tercera-edicion-1" />
-    <script defer src="config.js?v=tercera-edicion-2"></script>
-    <script defer src="script.js?v=tercera-edicion-1"></script>
+    <link rel="stylesheet" href="styles.css?v=videos-1" />
+    <script defer src="config.js?v=videos-1"></script>
+    <script defer src="script.js?v=videos-1"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -74,7 +74,7 @@
             reactividad, aprender a sanarla desde su raíz y aprender a guiar a
             tus hijos desde la calma y la presencia
           </p>
-          <a href="#video-entrenamiento" class="button" id="hero-cta"
+          <a href="#primer-video" class="button" id="hero-cta"
             >CONOCÉ EL ENTRENAMIENTO
             <svg viewBox="0 0 24 24" class="arrow-icon" aria-hidden="true">
               <path d="M12 4v16m-6-6 6 6 6-6" /></svg
@@ -85,12 +85,12 @@
         </div>
         <div class="hero-photo">
           <picture
-            ><source srcset="assets/img/hero-image.webp" type="image/webp" />
+            ><source srcset="assets/img/hero-madre-hijo.webp" type="image/webp" />
             <img
-              src="assets/img/hero-image.jpg"
-              alt="Una madre abraza a su hijo"
-              width="1122"
-              height="1402"
+              src="assets/hero-madre-hijo.png"
+              alt="Madre e hijo sonríen frente a frente con las frentes juntas"
+              width="1024"
+              height="1536"
               fetchpriority="high" /></picture
           >
         </div>
@@ -101,47 +101,23 @@
         aria-labelledby="video-title"
       >
         <div class="container video-container">
-          <div class="section-heading centered">
-            <p class="eyebrow">30 DÍAS PARA VOLVER A VOS</p>
-            <h2 id="video-title">Conocé el entrenamiento</h2>
-            <p>
-              Quiero contarte cómo vamos a trabajar durante estos 30 días y por
-              qué este entrenamiento propone un camino diferente para
-              transformar la reactividad
-            </p>
-            <p class="video-callout">
-              MIRÁ EL VIDEO COMPLETO <span aria-hidden="true">↓</span>
-            </p>
-            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
-              En solo 12 minutos vas a descubrir el poder de entrenar tu mente para transformar tu maternidad
-            </p>
-          </div>
+          <h2 id="video-title">Conocé el entrenamiento</h2>
+          <h3 id="primer-video">Qué vamos a transformar</h3>
           <div class="video-frame">
             <wistia-player
-              media-id="7t2ud85pq4"
+              aria-labelledby="primer-video"
+              media-id="y646tft8ki"
               aspect="1.7777777777777777"
-              auto-play="false"
-              player-color="#808B6D"
-              aria-label="Presentación del entrenamiento por Sebastián Baracco"
             ></wistia-player>
           </div>
-          <p id="video-error" class="video-error" hidden>
-            No pudimos cargar el video.
-            <a
-              href="https://fast.wistia.com/embed/iframe/7t2ud85pq4"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Abrir el video en Wistia</a
-            >
-          </p>
-          <noscript
-            ><p>
-              <a href="https://fast.wistia.com/embed/iframe/7t2ud85pq4"
-                >Ver el video en Wistia</a
-              >
-              (el reproductor integrado necesita JavaScript)
-            </p></noscript
-          >
+          <h3 id="segundo-video">Conocé cómo vamos a entrenar tu mente y transformar tu manera de reaccionar</h3>
+          <div class="video-frame">
+            <wistia-player
+              aria-labelledby="segundo-video"
+              media-id="ruy9yzgati"
+              aspect="1.7777777777777777"
+            ></wistia-player>
+          </div>
         </div>
       </section>
       <section
@@ -383,8 +359,8 @@
             <img
               src="assets/img/seba-foto.jpg"
               alt="Sebastián Baracco, mentor de familias conscientes"
-              width="1122"
-              height="1402"
+              width="1024"
+              height="1536"
               loading="lazy"
               decoding="async"
           /></picture>

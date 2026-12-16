@@ -28,31 +28,20 @@
   }
 
   function initVideo() {
-    var player = document.querySelector("wistia-player");
-    var mediaId = config
-      ? config.wistiaMediaId
-      : player.getAttribute("media-id");
-    player.setAttribute("media-id", mediaId);
-    player.style.backgroundImage =
-      "url('https://fast.wistia.com/embed/medias/" + mediaId + "/swatch')";
-    customElements.whenDefined("wistia-player").then(function () {
-      player.style.backgroundImage = "";
-    });
+    var players = document.querySelectorAll("wistia-player");
     var loaded = false;
     function load() {
       if (loaded) return;
       loaded = true;
-      [
-        "https://fast.wistia.com/player.js",
-        "https://fast.wistia.com/embed/" + mediaId + ".js",
-      ].forEach(function (url, index) {
+      var sdk = document.createElement("script");
+      sdk.src = "https://fast.wistia.com/player.js";
+      sdk.async = true;
+      document.head.appendChild(sdk);
+      players.forEach(function (player) {
         var script = document.createElement("script");
-        script.src = url;
+        script.src = "https://fast.wistia.com/embed/" + player.getAttribute("media-id") + ".js";
         script.async = true;
-        if (index === 1) script.type = "module";
-        script.onerror = function () {
-          document.getElementById("video-error").hidden = false;
-        };
+        script.type = "module";
         document.head.appendChild(script);
       });
     }
@@ -70,7 +59,7 @@
         },
         { rootMargin: "300px" },
       );
-      observer.observe(player);
+      observer.observe(players[0]);
     } else load();
     document.getElementById("hero-cta").addEventListener("click", load);
   }

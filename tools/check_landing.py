@@ -113,10 +113,10 @@ def check_content(page):
         link = urlsplit(href)
         require(link.netloc == 'wa.me' and link.path == '/59897988262', 'Existing WhatsApp number')
         require(parse_qs(link.query)['text'][0] == MESSAGE, 'WhatsApp prefilled conversation message')
-    require(page.locator('wistia-player').get_attribute('media-id') == '7t2ud85pq4', 'Real Wistia media ID')
-    require(page.locator('wistia-player').get_attribute('auto-play') == 'false', 'No video autoplay')
-    require(page.locator('script[src*="player.js"]').count() <= 1, 'No duplicate Wistia SDK')
-    require(page.locator('script[src*="embed/7t2ud85pq4.js"]').count() <= 1, 'No duplicate media embed')
+    require(page.locator('wistia-player').count() == 2, 'Exactly two players')
+    require(page.locator('#video-entrenamiento wistia-player').evaluate_all(
+        '(els) => els.map(e => e.getAttribute("media-id"))') == ['y646tft8ki', 'ruy9yzgati'], 'Video order')
+    require(not page.locator('wistia-player[auto-play]').count(), 'No autoplay override')
     for href in page.locator('a[href^="#"]').evaluate_all('(els) => els.map(e => e.getAttribute("href"))'):
         require(page.locator(href).count() == 1, 'Internal anchor target exists: ' + href)
 
@@ -139,13 +139,13 @@ def check_interactions(page):
         popup.close()
     page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     page.locator('#hero-cta').click()
-    page.wait_for_function('Math.abs(document.getElementById("video-entrenamiento").getBoundingClientRect().top - 24) < 4')
-    require(page.url.endswith('#video-entrenamiento'), 'Native anchor hash preserved')
-    frame = page.locator('.video-frame').bounding_box()
-    require(abs(frame['width'] / frame['height'] - 16 / 9) < .01, 'Reserved 16:9 video frame')
-    page.locator('#video-error').wait_for(state='visible')
-    require(page.locator('script[src="https://fast.wistia.com/player.js"]').count() == 1, 'Official Wistia SDK loaded once')
-    require(page.locator('script[src="https://fast.wistia.com/embed/7t2ud85pq4.js"]').count() == 1, 'Supplied media script loaded once')
+    page.wait_for_function('Math.abs(document.getElementById("primer-video").getBoundingClientRect().top - 24) < 4')
+    require(page.url.endswith('#primer-video'), 'Anchor targets first video')
+    for frame in page.locator('.video-frame').all():
+        box = frame.bounding_box()
+        require(abs(box['width'] / box['height'] - 16 / 9) < .01, 'Reserved 16:9 video frame')
+    for path in ['player', 'embed/y646tft8ki', 'embed/ruy9yzgati']:
+        require(page.locator(f'script[src="https://fast.wistia.com/{path}.js"]').count() == 1, 'One script per URL')
     vip = page.locator('.vip-details')
     require(not vip.evaluate('(e) => e.open'), 'VIP detail closed by default')
     vip.locator('summary').focus()
