@@ -60,6 +60,32 @@ TESTIMONIAL_FILES = [entry[0] for entry in NEW_TESTIMONIALS] + [
     f"testimonio-{number}.jpg" for number in range(1, 6)
 ]
 
+def check_social_preview(page, url):
+    canonical = 'https://recodifica-tu-reactividad.vercel.app/'
+    path = 'assets/img/og-recodifica-madre-hijo.jpg'
+    expected = {
+        'og:url': canonical, 'og:type': 'website',
+        'og:image': canonical + path, 'og:image:type': 'image/jpeg',
+        'og:image:width': '1200', 'og:image:height': '630',
+        'twitter:card': 'summary_large_image', 'twitter:image': canonical + path,
+    }
+    for key, value in expected.items():
+        attr = 'property' if key.startswith('og:') else 'name'
+        tag = page.locator(f'head meta[{attr}="{key}"]')
+        require(tag.count() == 1 and tag.get_attribute('content') == value, key)
+    alt = page.locator('meta[property="og:image:alt"]').get_attribute('content')
+    require(alt and alt == page.locator('meta[name="twitter:image:alt"]').get_attribute('content'), 'Social image description')
+    response = page.request.get(f'{url}/{path}')
+    require(response.status == 200 and response.headers['content-type'] == 'image/jpeg', 'Local JPEG response')
+    size = page.evaluate("""async path => {
+        const image = new Image();
+        image.src = path;
+        await image.decode();
+        return [image.naturalWidth, image.naturalHeight];
+    }""", path)
+    require(size == [1200, 630], 'Social image dimensions')
+
+
 def check_content(page):
     require(page.locator('h1').count() == 1, 'Exactly one h1')
     require(page.locator('h1').inner_text() == H1, 'Approved hero copy')
@@ -98,9 +124,9 @@ def check_content(page):
     require('USD' not in page.locator('body').text_content(), 'No price in the entire landing, including closed FAQ')
     require(page.locator('#conversemos').evaluate('(e) => e.previousElementSibling.classList.contains("plans-grid")'), 'Conversation immediately follows both modalities')
     require(page.locator('.conversation .button').count() == 1, 'Single central conversion CTA')
-    require(' '.join(page.locator('.edition').inner_text().split()) == '3ª EDICIÓN · COMENZAMOS EL 16 DE DICIEMBRE', 'Approved third edition launch date')
-    require(page.locator('#edition-date').get_attribute('datetime') == '2026-12-16' and page.evaluate('window.RECODIFICA_CONFIG.editionDate === "2026-12-16"'), 'December 16, 2026 in markup and content configuration')
-    require('16 de diciembre de 2026' in ' '.join(page.locator('.accordion details').first.text_content().split()), 'FAQ confirms launch date and year')
+    require(' '.join(page.locator('.edition').inner_text().split()) == '3ª EDICIÓN · COMENZAMOS EL 9 DE ENERO', 'Approved third edition launch date')
+    require(page.locator('#edition-date').get_attribute('datetime') == '2027-01-09' and page.evaluate('window.RECODIFICA_CONFIG.editionDate === "2027-01-09"'), 'January 9, 2027 in markup and content configuration')
+    require('9 de enero de 2027' in ' '.join(page.locator('.accordion details').first.text_content().split()), 'FAQ confirms launch date and year')
     require(page.locator('.hero-photo img').is_visible() and page.locator('.photo-caption').count() == 0, 'Hero photo is visible without the promotional overlay')
     require(page.locator('.foundation p').count() == 1 and page.locator('.foundation h2').count() == 1 and page.locator('.foundation img').count() == 0, 'Foundation contains only eyebrow and title')
     require(page.locator('.foundation').evaluate('(e) => e.nextElementSibling.querySelectorAll(".stage-card").length === 3'), 'Foundation connects directly to three stages')
@@ -320,6 +346,8 @@ def main():
         results.append('PASS reduced motion')
         nojs=browser.new_page(java_script_enabled=False, viewport={'width':390,'height':844})
         nojs.goto(url,wait_until='networkidle')
+        check_social_preview(nojs, url)
+        require(nojs.locator('#edition-date').inner_text() == '9 DE ENERO', 'Launch date without JS')
         require(nojs.locator('h1').is_visible(), 'Copy available without JS')
         require(parse_qs(urlsplit(nojs.locator('#conversation-whatsapp').get_attribute('href')).query)['text'][0] == MESSAGE, 'Conversation link available without JS')
         nojs.locator('.vip-details summary').click()
